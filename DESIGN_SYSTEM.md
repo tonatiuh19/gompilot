@@ -41,6 +41,11 @@ Never use raw palette classes (`text-emerald-500`). Statuses always go through `
 - **Studio**: everything the canvas does by hand also has number fields (position, size, rotation).
 - **Emails**: one layout (`renderEmail`), light and dark, EN and ES. Preview in Command Center → Email gallery.
 
+## Search and sharing
+- Share images: `public/og/{en,es}-{page}.png`, 1200×630, light background, logo, page name, the page's own headline, the four steps. Drawn by `npm run seo:images`; legal and private pages use the home one
+- Icons from the same logo: `favicon.ico` (48), `favicon.svg`, `apple-touch-icon.png` (180, full square), `icon-192`, `icon-512`, `icon-maskable-512`
+- Sections fade in with JavaScript but are visible without it. 404 pages exist in both languages
+
 ## Mobile
 
 Inputs at least 44 px tall with 16 px text. No sideways page scroll from 320 px: `npm run audit:mobile` checks every screen at 320, 390 and 1366 px.

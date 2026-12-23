@@ -16,14 +16,6 @@ export function SiteLayout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
-    document.documentElement.lang = locale === "es" ? "es-MX" : "en";
-    document.title = t.meta.title;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", t.meta.description);
-  }, [locale, t]);
-
   const links = [
     { label: t.nav.product, path: "/product" },
     { label: t.nav.studio, path: "/studio" },

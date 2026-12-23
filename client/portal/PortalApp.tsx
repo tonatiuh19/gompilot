@@ -59,7 +59,6 @@ function LangFromUrl() {
   useEffect(() => {
     if (lang === "es" || lang === "en") void i18n.changeLanguage(lang);
     syncDocumentLang();
-    document.title = "Gompilot";
   }, [lang, i18n]);
   return null;
 }

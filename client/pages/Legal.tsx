@@ -4,7 +4,7 @@ import { useI18n } from "@/lib/i18n";
 export default function Legal({ page }: { page: LegalPage }) {
   const { locale } = useI18n();
   const doc = legal[locale as "en" | "es"][page];
-  const date = new Date(`${LEGAL_UPDATED}T12:00:00Z`).toLocaleDateString(locale === "es" ? "es-MX" : "en-US", { dateStyle: "long" });
+  const date = new Date(`${LEGAL_UPDATED}T12:00:00Z`).toLocaleDateString(locale === "es" ? "es-MX" : "en-US", { dateStyle: "long", timeZone: "UTC" });
   return (
     <article className="mx-auto max-w-3xl px-5 pb-20 pt-36">
       <h1 className="font-display text-5xl text-brand sm:text-6xl">{doc.title}</h1>

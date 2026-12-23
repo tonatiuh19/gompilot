@@ -13,6 +13,7 @@ TiDB Cloud, Resend, Redux Toolkit, i18next (EN/ES), Tailwind 4, Vitest. **npm on
 - **API change → `api/swagger.yaml`** (`npm run swagger`). **UI change → `DESIGN_SYSTEM.md`**
 - **All data fetching in Redux slices**; pages use `useResource` / `useSend`; every list is a `ServerGrid`
 - **EN and ES for every string**: portal `client/locales/portal/{en,es}.json`; marketing site `client/lib/i18n.ts`. No em dashes joining sentences
+- **SEO**: a public page = an entry in `PAGES` (`client/seo/pages.ts`) + `meta` in both marketing locales + its route in `client/App.tsx` and `vercel.json`. The build turns it into real HTML (`scripts/prerender.ts`)
 - **Mobile**: works from 320 px with no sideways page scroll
 - **Passwordless only** (email code). **Tests never send email or touch the network**
 - **Lazy routes** always through `lazy(lazyImport(() => import(…)))`, or tabs opened before a deploy break
@@ -49,6 +50,7 @@ Matrix: `PLATFORM_PERMS` / `TENANT_PERMS` in `shared/api.ts`, mirrored in `api/i
 
 - Inside `db.tx`, query only through `tx`: a second pool connection there can hang the server. Transactions are READ COMMITTED so limit checks see what a parallel request just wrote
 - Links in workspace emails go through `appLink()` (`?tenant=`), or people in several workspaces land in the wrong one
+- The first render of a public page must match the built HTML: read `window`, the date or the time zone only in an effect. `client/seo/seo.spec.tsx` catches it
 - IP addresses are stored only as `ipHash(req)`
 - A result that failed or is unknown is never shown as success
 
@@ -61,6 +63,7 @@ npm run test:integration   # real TiDB, about 2 min
 npm run audit:mobile       # real browser at 320/390/1366 px; needs the dev server
 npm run typecheck && npm run check:api-inline && npm run build
 npm run db:migrate
+npm run seo:images         # share images + icons; after changing a marketing title or the logo, then commit
 npm run stripe:setup       # dry run; -- --apply to write
 npm run deploy:prod        # git gate → checks → mocked tests → env check → version → vercel --prod → tag. -- --full adds integration
 ```

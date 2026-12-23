@@ -35,6 +35,11 @@ alwaysApply: false
 - Supported languages: `en`, `es` only
 - Prefer split keys for emphasized copy (`titleBefore` / `titleEm` / `titleAfter`) over embedding HTML in JSON
 
+## SEO (public pages)
+- Source of truth: `client/seo/pages.ts` + `meta` in `client/locales/{en,es}/index.ts`. Never set `document.title` or head tags anywhere else
+- Titles up to 60 characters, descriptions 70 to 160, unique, in both languages, and only what works today. Never invent ratings
+- Private routes are `noindex` through `PORTAL` and `vercel.json`
+
 ## Design docs (mandatory on UI/brand/email changes)
 - **ALWAYS update `DESIGN_SYSTEM.md`** in the same change when visuals, branding, email chrome, public pages, or product flows change
 

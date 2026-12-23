@@ -1,8 +1,40 @@
 export const en = {
+  /** Search results and link previews, per page. Titles up to 60 characters, descriptions 70 to 160. Only claim what works today. */
   meta: {
-    title: "Gompilot | Your brand's content team, on autopilot",
-    description:
-      "The AI copilot for social media. Connect Facebook and Instagram, schedule, get approval and publish automatically.",
+    home: {
+      title: "Schedule & Approve Facebook and Instagram Posts | Gompilot",
+      description: "Schedule and publish Facebook and Instagram posts from one place. Connect your accounts, approve every post and let Gompilot publish on time. Start free.",
+    },
+    product: {
+      title: "How Gompilot Works: Schedule, Approve and Publish Posts",
+      description: "Connect Facebook Pages and Instagram accounts, pick a day and time, approve each post and Gompilot publishes it for you. See the four-step workflow.",
+    },
+    studio: {
+      title: "AI Studio for Social Media Posts, in Development | Gompilot",
+      description: "See where Gompilot Studio is headed: images, short video and captions from one brief. Plus the post approval workflow you can already use today.",
+    },
+    agencies: {
+      title: "Social Media Tool for Agencies with Many Clients | Gompilot",
+      description: "Run every client's Facebook and Instagram from one workspace, with separate accounts per brand, approval before posts go live and on-time publishing.",
+    },
+    pricing: {
+      title: "Pricing: Free, Pro $29 and Agency $79 a Month | Gompilot",
+      description: "Start free with one brand. Pro is $29 a month for creators and small brands. Agency is $79 a month for teams with several clients. Cancel anytime.",
+    },
+    privacy: {
+      title: "Privacy Policy | Gompilot",
+      description: "What Gompilot collects, how it is used, who processes it and how to have it deleted, including data from Facebook and Instagram.",
+    },
+    terms: {
+      title: "Terms of Service | Gompilot",
+      description: "The terms for using Gompilot: your account, your content, AI features, paid plans, cancellation and how to contact us.",
+    },
+    dataDeletion: {
+      title: "Delete Your Data | Gompilot",
+      description: "How to disconnect Facebook and Instagram from Gompilot and have your account, posts and files deleted within 30 days.",
+    },
+    notFound: "Page not found | Gompilot",
+    imageAlt: "Gompilot, social media scheduling with approval",
   },
   skip: "Skip to content",
   nav: {

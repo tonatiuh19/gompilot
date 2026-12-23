@@ -35,6 +35,19 @@
       "continue": true
     },
     {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
       "src": "/assets/(.*)",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
@@ -58,29 +71,60 @@
     },
     {
       "src": "/(app|admin|login|start|signup|invite|review)(/.*)?",
-      "dest": "/index.html",
+      "dest": "/app.html",
       "headers": {
         "Cache-Control": "no-cache, no-store, must-revalidate",
         "X-Robots-Tag": "noindex, nofollow"
       }
     },
     {
-      "src": "/(es)?/?",
-      "dest": "/index.html",
+      "src": "/es/(login|signup)/?",
+      "dest": "/app.html",
       "headers": {
-        "Cache-Control": "no-cache, no-store, must-revalidate"
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "X-Robots-Tag": "noindex, nofollow"
       }
     },
     {
-      "src": "/(es/)?(product|studio|agencies|pricing|login|signup|privacy|terms|data-deletion)/?",
+      "src": "/",
       "dest": "/index.html",
       "headers": {
-        "Cache-Control": "no-cache, no-store, must-revalidate"
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "src": "/es/?",
+      "dest": "/es/index.html",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "src": "/(product|studio|agencies|pricing|privacy|terms|data-deletion)/?",
+      "dest": "/$1/index.html",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "src": "/es/(product|studio|agencies|pricing|privacy|terms|data-deletion)/?",
+      "dest": "/es/$1/index.html",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "src": "/es/(.*)",
+      "dest": "/es/404.html",
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "X-Robots-Tag": "noindex"
       }
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html",
+      "dest": "/404.html",
       "status": 404,
       "headers": {
         "Cache-Control": "no-cache, no-store, must-revalidate",

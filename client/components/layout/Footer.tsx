@@ -86,7 +86,8 @@ export function Footer() {
       </div>
 
       <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-4 border-t border-background/15 pt-6 text-sm text-background/65 sm:flex-row sm:items-center sm:justify-between">
-        <p>
+        {/* The built page can be from last year. */}
+        <p suppressHydrationWarning>
           © {new Date().getFullYear()} Gompilot. {t.footer.rights}
         </p>
         <div className="flex items-center gap-3">

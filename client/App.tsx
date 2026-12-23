@@ -1,7 +1,7 @@
 import "./global.css";
 
 import { lazy, Suspense } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SiteLayout } from "./components/layout/SiteLayout";
 import { installChunkReloadHandler, lazyImport } from "./lib/chunkReload";
@@ -12,9 +12,10 @@ import Agencies from "./pages/Agencies";
 import Pricing from "./pages/Pricing";
 import Legal from "./pages/Legal";
 import Placeholder from "./pages/Placeholder";
+import SeoHead from "./seo/SeoHead";
+import { PORTAL } from "./seo/pages";
 
 const PortalApp = lazy(lazyImport(() => import("./portal/PortalApp")));
-const PORTAL = /^\/(login|start|invite|review|app|admin)(\/|$)/;
 
 /** The marketing site ships in the entry bundle; the portal (store, i18n, app pages) loads on demand. */
 export function App() {
@@ -51,9 +52,13 @@ export function App() {
 const root = typeof document !== "undefined" ? document.getElementById("root") : null;
 if (root) {
   installChunkReloadHandler();
-  createRoot(root).render(
+  const app = (
     <BrowserRouter>
+      <SeoHead />
       <App />
-    </BrowserRouter>,
+    </BrowserRouter>
   );
+  // Public pages arrive already rendered (scripts/prerender.ts). Anything else (portal, 404, dev server) renders here.
+  if (root.dataset.path === window.location.pathname) hydrateRoot(root, app);
+  else createRoot(root).render(app);
 }

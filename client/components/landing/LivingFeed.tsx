@@ -108,12 +108,11 @@ function FullBleed({
 
 function TypedPrompt({ prompts }: { prompts: string[] }) {
   const [index, setIndex] = useState(0);
-  const [count, setCount] = useState(() =>
-    prefersReducedMotion() ? Infinity : 0,
-  );
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    // Decided here, not in the first render: that one has to match the built HTML.
+    if (prefersReducedMotion()) return setCount(Infinity);
     const full = prompts[index];
     const timer =
       count < full.length

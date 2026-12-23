@@ -2,9 +2,40 @@ import type { Copy } from "../en";
 
 export const es: Copy = {
   meta: {
-    title: "Gompilot | Tu equipo de contenido, en piloto automático",
-    description:
-      "El copiloto de IA para tus redes. Conecta Facebook e Instagram, programa, aprueba y publica en automático.",
+    home: {
+      title: "Programa publicaciones en Facebook e Instagram | Gompilot",
+      description: "Programa y publica en Facebook e Instagram desde un solo lugar. Conecta tus cuentas, aprueba cada publicación y Gompilot la publica a tiempo. Empieza gratis.",
+    },
+    product: {
+      title: "Cómo funciona Gompilot: programa, aprueba y publica",
+      description: "Conecta Páginas de Facebook y cuentas de Instagram, elige día y hora, aprueba cada publicación y Gompilot la publica por ti. Conoce los cuatro pasos.",
+    },
+    studio: {
+      title: "Studio de IA para redes sociales, en desarrollo | Gompilot",
+      description: "Conoce hacia dónde va Gompilot Studio: imágenes, video corto y textos con un solo brief. Y el flujo de aprobación que ya puedes usar hoy.",
+    },
+    agencies: {
+      title: "Gestión de redes sociales para agencias | Gompilot",
+      description: "Maneja el Facebook e Instagram de cada cliente en un solo lugar, con cuentas separadas por marca, aprobación previa y publicación a tiempo.",
+    },
+    pricing: {
+      title: "Precios: Gratis, Pro $29 y Agencia $79 USD al mes | Gompilot",
+      description: "Empieza gratis con una marca. Pro cuesta $29 USD al mes para creadores y marcas pequeñas. Agencia, $79 USD para equipos con varios clientes.",
+    },
+    privacy: {
+      title: "Política de privacidad | Gompilot",
+      description: "Qué datos guarda Gompilot, para qué se usan, quién los procesa y cómo pedir que se eliminen, incluidos los de Facebook e Instagram.",
+    },
+    terms: {
+      title: "Términos del servicio | Gompilot",
+      description: "Los términos para usar Gompilot: tu cuenta, tu contenido, las funciones de IA, los planes de pago, la cancelación y cómo contactarnos.",
+    },
+    dataDeletion: {
+      title: "Elimina tus datos | Gompilot",
+      description: "Cómo desconectar Facebook e Instagram de Gompilot y pedir que se eliminen tu cuenta, publicaciones y archivos en un máximo de 30 días.",
+    },
+    notFound: "Página no encontrada | Gompilot",
+    imageAlt: "Gompilot, programación de redes sociales con aprobación",
   },
   skip: "Ir al contenido",
   nav: {
