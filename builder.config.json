@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "buildCommand": "npm run build",
+    "buildOutputDir": "dist",
+    "nodeVersion": "22"
+  }
+}

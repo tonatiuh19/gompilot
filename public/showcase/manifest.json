@@ -1,0 +1,9 @@
+{
+  "note": "Original vector placeholders. TODO: replace with real generated media and set each model.",
+  "tiles": [
+    { "type": "post", "brand": "taqueria.lumbre", "model": null, "src": "/showcase/taqueria.svg", "poster": null },
+    { "type": "reel", "brand": "forja.gym", "model": null, "src": "/showcase/gym.svg", "poster": null },
+    { "type": "story", "brand": "nube.skin", "model": null, "src": "/showcase/skincare.svg", "poster": null },
+    { "type": "post", "brand": "casa.clara", "model": null, "src": "/showcase/real-estate.svg", "poster": null }
+  ]
+}
